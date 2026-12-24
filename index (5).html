@@ -1,0 +1,786 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --bg: #070b1f;
+            --teal: #2de2c8;
+            --gold: #ffb84d;
+            --coral: #ff4fa3;
+            --text: #eef2ff;
+            --muted: #8f9bc2;
+            --angle: 0deg;
+        }
+
+        @property --angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            font-family: system-ui, Sans-Serif;
+            background: radial-gradient(120% 80% at 50% 0%,
+                    #16235a,
+                    var(--bg) 70%);
+        }
+
+        .aurora,
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .aurora i {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 55%;
+            animation: drift 14s ease-in-out infinite alternate
+        }
+
+        .aurora i:nth-child(1) {
+            background: var(--teal);
+            top: -90px;
+            left: -110px;
+        }
+
+        .aurora i:nth-child(2) {
+            background: var(--coral);
+            right: -130px;
+            bottom: -70px;
+        }
+
+        .aurora i:nth-child(2) {
+            animation-delay: -5s;
+        }
+
+        .aurora i:nth-child(3) {
+            background: var(--gold);
+            top: 36%;
+            left: 30%;
+        }
+
+        .aurora i:nth-child(3) {
+            width: 220px;
+            height: 220px;
+            animation-delay: -9s;
+            opacity: 35%;
+        }
+
+        @keyframes drift {
+            to {
+                transform: translate(60px, 90px) scale(1.25);
+            }
+        }
+
+        .stars i {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: white;
+            animation: twinkle 3s ease-in-out infinite alternate
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 15%;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 100%;
+                transform: scale(1.9);
+            }
+        }
+
+        .card {
+            position: relative;
+            width: 340px;
+            padding: 32px 26px 26px;
+            border-radius: 28px;
+            text-align: center;
+            background: linear-gradient(160deg, rgba(24, 36, 84, 0.8), rgba(10, 14, 40, 0.85));
+            -webkit-box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.55),
+                0 0 60px rgba(45, 226, 200, 0.25);
+            -moz-box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.55),
+                0 0 60px rgba(45, 226, 200, 0.25);
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.55),
+                0 0 60px rgba(45, 226, 200, 0.25);
+            -webkit-backdrop-filter: blur(18px);
+            -moz-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            animation:
+                rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 2) backwards,
+                float 6s ease-in-out 1s infinite,
+                glow 6s ease-in-out infinite;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0%;
+                transform: translatey(-26px) scale(0.96)
+            }
+        }
+
+        @keyframes float {
+            50% {
+                transform: translatey(-8px);
+            }
+        }
+
+        @keyframes glow {
+            50% {
+                -webkit-box-shadow:
+                    0 30px 80px rgba(0, 0, 0, 0.55),
+                    0 0 60px rgba(255, 107, 129, 0.3);
+                -moz-box-shadow:
+                    0 30px 80px rgba(0, 0, 0, 0.55),
+                    0 0 60px rgba(255, 107, 129, 0.3);
+                box-shadow:
+                    0 30px 80px rgba(0, 0, 0, 0.55),
+                    0 0 60px rgba(255, 107, 129, 0.3);
+            }
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 2px;
+            border-radius: inherit;
+            pointer-events: none;
+            background: conic-gradient(from var(--angle),
+                    var(--teal), var(--gold), var(--coral), var(--teal));
+            -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin 5s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                --angle: 1turn
+            }
+        }
+
+        .card>* {
+            animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+            animation-delay: calc(0.35s + var(--i, 0) * 0.09s);
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 12px;
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 15px rgba(255, 184, 77, 0.7));
+        }
+
+        .logo circle,
+        .logo path {
+            stroke-dasharray: 170;
+            stroke-dashoffset: 170;
+            animation: draw 1.6s ease forwards 0.6s;
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: white;
+            text-shadow: 0 0 24px rgba(255, 184, 77, 0.45);
+        }
+
+        h1 .ch {
+            display: inline-block;
+            white-space: pre;
+            animation: letter 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+            animation-delay: calc(var(--base, 0.8s) + var(--i) * 0.04s);
+        }
+
+        @keyframes letter {
+            from {
+                opacity: 0;
+                transform: translatey(-6px) rotate(8deg);
+                filter: blur(6px);
+            }
+        }
+
+        .sub {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .tabs {
+            position: relative;
+            display: flex;
+            margin: 20px 0 18px;
+            padding: 4px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            padding: 10px 0;
+            border: none;
+            background: none;
+            color: var(--muted);
+            font: 600 15px Sans-Serif;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .tab.on {
+            color: #1b1304;
+        }
+
+        .ink {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            border-radius: 11px;
+            background: linear-gradient(130deg, var(--gold), #ff8a4c);
+            -webkit-box-shadow: 0 6px 18px rgba(255, 138, 76, 0.4);
+            -moz-box-shadow: 0 6px 18px rgba(255, 138, 76, 0.4);
+            box-shadow: 0 6px 18px rgba(255, 138, 76, 0.4);
+            transition: transform 0.45s cubic-bezier(0.68, -0.4, 0.3, 1.3);
+        }
+
+        .tabs.on {
+            transform: translatex(100%);
+        }
+
+        .field {
+            position: relative: display: block;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 22px 16px 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font: 600 15px Sans-Serif;
+            outline: none;
+            transition:
+                border-color 0.3s,
+                box-shadow 0.3s,
+                background 0.3s;
+        }
+
+        .field span {
+            position: absolute;
+            top: 17px;
+            left: 17px;
+            color: var(--muted);
+            font-size: 15px;
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+
+        .field input:focus {
+            border-color: var(--teal);
+            background: rgba(45, 226, 200, 0.07);
+            -webkit-box-shadow:
+                0 0 0 4px rgba(45, 226, 200, 0.14),
+                0 0 26px rgba(45, 226, 200, 0.25);
+            -moz-box-shadow:
+                0 0 0 4px rgba(45, 226, 200, 0.14),
+                0 0 26px rgba(45, 226, 200, 0.25);
+            box-shadow:
+                0 0 0 4px rgba(45, 226, 200, 0.14),
+                0 0 26px rgba(45, 226, 200, 0.25);
+        }
+
+        .field input:focus+span,
+        .field input:not(:placeholder-shown)+span {
+            top: 7px;
+            color: var(--teal);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .name {
+            max-height: 0;
+            margin-bottom: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        form.up .name {
+            max-height: 60;
+            margin-bottom: 14px;
+            overflow: visible;
+            opacity: 1;
+        }
+
+        .eye {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translatey(-50%);
+            padding: 6px 8px;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font: 600 12px Sans-Serif;
+            cursor: pointer;
+        }
+
+        .meter {
+            display: none;
+            height: 5px;
+            margin: -4px 0 16px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        form.up meter {
+            display: block;
+        }
+
+        .meter b {
+            display: block;
+            width: 0;
+            height: 100%;
+            border-radius: 3px;
+            background: var(--coral);
+            transition:
+                width 0.4s ease,
+                background 0.4s ease;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4px 0 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .row a {
+            color: var(--teal);
+            text-decoration: none;
+        }
+
+        .switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .switch i {
+            position: relative;
+            width: 36px;
+            height: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            transition: background 0.3s;
+        }
+
+        .switch i::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: white;
+            transition: transform 0.3s;
+        }
+
+        .switch input:checked+i {
+            color: var(--teal);
+        }
+
+        .switch input:checked+i::after {
+            transform: translateX(16px);
+        }
+
+        .go {
+            position: relative;
+            width: 100%;
+            padding: 15px;
+            border: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            color: #1b1304;
+            font: 700 16px Sans-Serif;
+            letter-spacing: 0.5px;
+            background: linear-gradient(120deg, var(--gold), #ff8a4c, var(--coral),
+                    #ff8a4c, var(--gold));
+            background-size: 200% 100%;
+            -webkit-box-shadow: 0 10px 30px rgba(255, 138, 76, 0.4);
+            -moz-box-shadow: 0 10px 30px rgba(255, 138, 76, 0.4);
+            box-shadow: 0 10px 30px rgba(255, 138, 76, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: slide 4s linear infinite;
+        }
+
+        .go:hover {
+            transform: translatey(-2px);
+            -webkit-box-shadow: 0 16px 40px rgba(255, 138, 76, 0.55);
+            -moz-box-shadow: 0 16px 40px rgba(255, 138, 76, 0.55);
+            box-shadow: 0 16px 40px rgba(255, 138, 76, 0.55);
+        }
+
+        .go:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes slide {
+            to {
+                background-position: 200% 0;
+            }
+        }
+
+        .go::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transform: skewx(-20deg);
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+
+            0%,
+            55% {
+                left: -60%
+            }
+
+            100% {
+                left: 140%;
+            }
+        }
+
+        .go.loading span {
+            opacity: 0;
+        }
+
+        .go.loading::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px;
+            border: 3px solid rgba(27, 19, 4, 0.25);
+            border-top-color: #1b1304;
+            border-radius: 50%;
+            animation: turn 0.7s linear infinite;
+        }
+
+        @keyframes turn {
+            to {
+                transform: rotate(1turn);
+            }
+        }
+        
+        .msg {
+            min-height: 20px;
+            margin-top: 14px;
+            color: var(--coral);
+            font-size: 13px;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            20%, 40% {
+                transform: translatex(-9px);
+            }
+
+            60%, 80% {
+                transform: translatex(9px);
+            }
+        }
+
+        .ok {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-content: center;
+            gap: 8px;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s 0.4s;
+        }
+
+        .ok svg {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 8px;
+            fill: none;
+            stroke: var(--teal);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 12px rgba(45, 226, 200, 0.6));
+        }
+
+        .ok circle, .ok path {
+            stroke-dasharray: 160;
+            stroke-dashoffset: 160;
+        }
+
+        .ok p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card.done ok {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .card.done ok circle {
+            animation: draw 0.9s ease 0.5s forwards;
+        }
+
+        .card.done ok path {
+            animation: draw 0.6s ease 1.3s forwards;
+        }
+
+        .card.done>:not(.ok) {
+            opacity: 0;
+            transform: scale(0.96);
+            transition: all 0.4s;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="aurora"><i></i><i></i><i></i></div>
+    <div class="stars" id="stars"></div>
+
+    <main class="card" id="card">
+        <svg class="logo" viewBox="0 0 64 64" width="64" height="64">
+            <circle cx="32" cy="32" />
+            <path d="M32 14 L36 28 L50 32 L36 36 L32 50 L28 36 L14 32 L28 28 Z" />
+        </svg>
+        <h1 id="title">Welcome back</h1>
+        <p class="sub">We're so excited to see you</p>
+
+        <div class="tabs">
+            <button class="tab on" data-mode="in">Sign in</button>
+            <button class="tab" data-mode="up">Sign up</button>
+            <span class="ink"></span>
+        </div>
+
+        <form id="form" novalidate>
+            <label class="field name">
+                <input id="name" type="text" placeholder=" ">
+                <span>Name</span>
+            </label>
+            <label class="field">
+                <input id="email" type="email" placeholder=" ">
+                <span>Email</span>
+            </label>
+            <label class="field">
+                <input id="password" type="password" placeholder=" ">
+                <span>Password</span>
+                <button type="button" class="eye" id="eye">Show</button>
+            </label>
+            <div class="meter"><b id="bar"></b></div>
+            <div class="row">
+                <label class="switch"><input type="checkbox" checked><i></i>Remember me</label>
+                <a href="#">Forgot password?</a>
+            </div>
+            <button class="go" id="go" type="Submit"><span>Sign in</span></button>
+        </form>
+
+        <p class="msg" id="msg"></p>
+
+        <div class="ok" hidden>
+            <svg viewBox="0 0 52 52">
+                <circle cx="26" cy="26" r="24" />
+                <path d="M14 27 l8 8 l16 -17" />
+            </svg>
+            <h2>You're in!</h2>
+            <p>Redirecting</p>
+        </div>
+    </main>
+
+    <script>
+        const card = document.getElementById("card");
+        const title = document.getElementById("title");
+        const sky = document.getElementById("stars");
+
+        const rand = (n) => Math.abs(Math.sin(n * 12.9898) * 43578.5453) % 1;
+
+        for (let i = 0; i < 48; i++) {
+            const star = document.createElement("i");
+            star.style.left = rand(i) * 100 + "%";
+            star.style.top = rand(i + 99) * 100 + "%";
+            star.style.animationDelay = rand(i + 7) * 4 + "s";
+            sky.appendChild(star);
+        }
+
+        [...card.children].forEach((el, i) => el.style.setProperty("--i", i));
+
+        function split(el, text, base) {
+            el.style.setProperty("--base", base + "s");
+            el.innerHTML = [...text]
+                .map((c, i) => `<span class="ch" style="--i: ${i}">${c}</span>`)
+                .join("");
+        }
+        split(title, "Welcome back", 0.8);
+
+        const tabs = document.querySelector(".tabs");
+        const form = document.getElementById("form");
+        const sub = document.querySelector(".sub");
+        const label = document.querySelector(".go span");
+        const msg = document.getElementById("msg");
+
+        const modes = {
+            in: {
+                title: "Welcome back",
+                sub: "We're so excited to see you",
+                cta: "Sign in"
+            },
+            up: {
+                title: "Create account",
+                sub: "Join the fun in seconds",
+                cta: "Sign up"
+            }
+        };
+
+        function setMode(mode) {
+            const m = modes[mode];
+            tabs.classList.toggle("up", mode === "up");
+            form.classList.toggle("up", mode === "up");
+            tabs.querySelectorAll(".tab").forEach((t) => {
+                t.classList.toggle("on", t.dataset.mode === mode);
+            });
+            split(title, m.title, 0);
+            sub.textContent = m.sub;
+            label.textContent = m.cta;
+            msg.textContent = "";
+        }
+
+        tabs.addEventListener("click", (e) => {
+            const tab = e.target.closest(".tab");
+            if (tab) setMode(tab.dataset.mode);
+        });
+        
+        // eugh
+        const pass = document.getElementById("password");
+        const eye = document.getElementById("eye");
+        const bar = document.getElementById("bar");
+
+        eye.addEventListener("click", () => {
+            const hidden = pass.type === "password";
+            pass.type = hidden ? "text" : "password";
+            eye.textContent = hidden ? "Hide" : "Show";
+        });
+        
+        
+        // FORGOT THE REST AAAAAAAAAAA
+        const colors = ["#ff6b81", "#ff9a3c", "#ffb84d", "#2de2c8"];
+
+        pass.addEventListener("input", () => {
+            const v = pass.value;
+            let score = 0;
+
+            // Length
+            if (v.length >= 6) score++;
+            if (/[A-Z]/.test(v)) score++;
+            if (/[\d]/.test(v)) score++;
+            if (/[^\w\s]/.test(v)) score++;
+            bar.style.width = score * 25 + "%";
+            bar.style.background = colors[Math.max(score - 1, 0)];
+        });
+
+        const email = document.getElementById("email");
+        const go = document.getElementById("go");
+
+        function fail(text) {
+            msg.textContent = text;
+            form.classList.remove("shake")
+            void form.offsetWidth;
+            form.classList.add("shake")
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
+                return fail("Please enter a valid email address");
+            }
+            if (pass.value.length < 6) {
+                return fail("Password must be at least 6 characters long");
+            }
+            msg.textContent = "";
+            go.classList.add("loading");
+            setTimeout(() => {
+                go.classList.remove("loading");
+                card.classList.add("done");
+            }, 1600);
+        });
+    </script>
+</body> 
+
+</html>
